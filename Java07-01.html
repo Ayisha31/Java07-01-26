@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple JS Tasks</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .task { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        button { padding: 8px 15px; margin: 5px; }
+        input { padding: 8px; margin: 5px; }
+    </style>
+</head>
+<body style="background-color: deepskyblue;">
+    <h1>JavaScript Tasks</h1>
+
+    <!-- Task 1: Random quote -->
+    <div class="task">
+        <h3>1. Random Quote</h3>
+        <p id="quote">Quote will appear here</p>
+    </div>
+
+    <!-- Task 2: Change clicked element color -->
+    <div class="task">
+        <h3>2. Change Clicked Element Color</h3>
+        <p class="clickColor">Click me 1</p>
+        <p class="clickColor">Click me 2</p>
+    </div>
+
+    <!-- Task 3: Input click count -->
+    <div class="task">
+        <h3>3. Input Click Count</h3>
+        <input type="text" id="clickInput">
+        <p>Clicks: <span id="clickCounter">0</span></p>
+    </div>
+
+    <!-- Task 4: Current hour -->
+    <div class="task">
+        <h3>4. Current Hour</h3>
+        <p id="hour"></p>
+    </div>
+
+    <!-- Task 5: Toggle underline -->
+    <div class="task">
+        <h3>5. Toggle Underline</h3>
+        <p id="underlineText">Toggle my underline</p>
+        <button onclick="toggleUnderline()">Toggle</button>
+    </div>
+
+    <!-- Task 6: Last section background -->
+    <div class="task">
+        <h3>6. Last Section Background</h3>
+        <div class="section">Section 1</div>
+        <div class="section" id="lastSection">Last Section</div>
+        <button onclick="changeLastSection()">Change Color</button>
+    </div>
+
+    <!-- Task 7: Count paragraphs -->
+    <div class="task">
+        <h3>7. Count Paragraphs</h3>
+        <p>Paragraph 1</p>
+        <p>Paragraph 2</p>
+        <button onclick="countParagraphs()">Count</button>
+        <p id="paraCount"></p>
+    </div>
+
+    <!-- Task 8: Real-time input length -->
+    <div class="task">
+        <h3>8. Real-time Input Length</h3>
+        <input type="text" id="liveInput">
+        <p>Length: <span id="inputLength">0</span></p>
+    </div>
+
+    <!-- Task 9: Hide last list item -->
+    <div class="task">
+        <h3>9. Hide Last List Item</h3>
+        <ul id="myList">
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+        </ul>
+        <button onclick="hideLastItem()">Hide Last</button>
+    </div>
+
+    <!-- Task 10: Window width -->
+    <div class="task">
+        <h3>10. Window Width</h3>
+        <p id="widthDisplay"></p>
+    </div>
+
+    <!-- Task 11: Change line height -->
+    <div class="task">
+        <h3>11. Change Line Height</h3>
+        <p id="lineHeightText">Line height example</p>
+        <button onclick="changeLineHeight()">Change</button>
+    </div>
+
+    <!-- Task 12: Number key message -->
+    <div class="task">
+        <h3>12. Number Key Message</h3>
+        <input type="text" id="numberInput">
+        <p id="numberMessage"></p>
+    </div>
+
+    <!-- Task 13: Change links style -->
+    <div class="task">
+        <h3>13. Change Links Style</h3>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <button onclick="changeLinks()">Change Links</button>
+    </div>
+
+    <!-- Task 14: Count radio buttons -->
+    <div class="task">
+        <h3>14. Count Radio Buttons</h3>
+        <input type="radio"> Option 1
+        <input type="radio"> Option 2
+        <button onclick="countRadios()">Count</button>
+        <p id="radioCount"></p>
+    </div>
+
+    <!-- Task 15: Toggle footer -->
+    <div class="task">
+        <h3>15. Toggle Footer</h3>
+        <div id="footer" style="background:#eee;padding:10px;">Footer</div>
+        <button onclick="toggleFooter()">Toggle</button>
+    </div>
+
+    <!-- Task 16: Disable form -->
+    <div class="task">
+        <h3>16. Disable Form</h3>
+        <form onsubmit="return disableForm(event)">
+            <input type="text">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Task 17: Random border color -->
+    <div class="task">
+        <h3>17. Random Border Color</h3>
+        <div id="colorDiv" style="border:2px solid black;width:100px;height:50px;"></div>
+        <button onclick="randomBorder()">Random Color</button>
+    </div>
+
+    <!-- Task 18: Protocol -->
+    <div class="task">
+        <h3>18. Current Protocol</h3>
+        <p id="protocol"></p>
+    </div>
+
+    <!-- Task 19: Clear textareas -->
+    <div class="task">
+        <h3>19. Clear Textareas</h3>
+        <textarea>Text 1</textarea>
+        <textarea>Text 2</textarea>
+        <button onclick="clearTextareas()">Clear</button>
+    </div>
+
+    <!-- Task 20: Text transform -->
+    <div class="task">
+        <h3>20. Text Transform</h3>
+        <p id="transformText">Transform me</p>
+        <button onclick="uppercaseText()">Uppercase</button>
+        <button onclick="lowercaseText()">Lowercase</button>
+    </div>
+
+    <!-- Task 21: Change header background -->
+    <div class="task">
+        <h3>21. Change Header Background</h3>
+        <div id="header" style="background:#f0f0f0;padding:10px;">Header</div>
+        <button onclick="changeHeader()">Change</button>
+    </div>
+
+    <!-- Task 22: Count list items -->
+    <div class="task">
+        <h3>22. Count List Items</h3>
+        <ul>
+            <li>Item A</li>
+            <li>Item B</li>
+        </ul>
+        <button onclick="countListItems()">Count</button>
+        <p id="listCount"></p>
+    </div>
+
+    <!-- Task 23: Caps Lock -->
+    <div class="task">
+        <h3>23. Caps Lock Detection</h3>
+        <input type="text" id="capsInput">
+        <p id="capsMessage"></p>
+    </div>
+
+    <!-- Task 24: Hide buttons -->
+    <div class="task">
+        <h3>24. Hide All Buttons</h3>
+        <button onclick="hideButtons()">Hide Buttons</button>
+    </div>
+
+    <!-- Task 25: Double click -->
+    <div class="task">
+        <h3>25. Double Click Message</h3>
+        <p id="doubleClickMsg"></p>
+    </div>
+
+    <!-- Task 26: Lowercase only -->
+    <div class="task">
+        <h3>26. Lowercase Only</h3>
+        <input type="text" id="lowercaseInput">
+        <p id="lowercaseMsg"></p>
+    </div>
+
+    <!-- Task 27: Save to localStorage -->
+    <div class="task">
+        <h3>27. Save to LocalStorage</h3>
+        <input type="text" id="saveText">
+        <button onclick="saveToStorage()">Save</button>
+        <p>Saved: <span id="savedData"></span></p>
+    </div>
+
+    <!-- Task 28: Count visible -->
+    <div class="task">
+        <h3>28. Count Visible Elements</h3>
+        <div>Div 1</div>
+        <div style="display:none;">Hidden</div>
+        <button onclick="countVisible()">Count</button>
+        <p id="visibleCount"></p>
+    </div>
+
+    <!-- Task 29: Toggle outline -->
+    <div class="task">
+        <h3>29. Toggle Outline</h3>
+        <input type="text" placeholder="Input 1">
+        <button onclick="toggleOutline()">Toggle</button>
+    </div>
+
+    <!-- Task 30: Visit counter -->
+    <div class="task">
+        <h3>30. Page Visit Counter</h3>
+        <p id="visitCount"></p>
+    </div>
+
+    <!-- Task 31: Remove duplicates -->
+    <div class="task">
+        <h3>31. Remove Duplicates</h3>
+        <ul id="duplicateList">
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Apple</li>
+        </ul>
+        <button onclick="removeDuplicates()">Remove</button>
+    </div>
+
+    <!-- Task 32: Leap year -->
+    <div class="task">
+        <h3>32. Leap Year Check</h3>
+        <input type="number" id="year" placeholder="Year">
+        <button onclick="checkLeap()">Check</button>
+        <p id="leapResult"></p>
+    </div>
+
+    <!-- Task 33: Switch theme -->
+    <div class="task">
+        <h3>33. Switch Theme</h3>
+        <button onclick="lightTheme()">Light</button>
+        <button onclick="darkTheme()">Dark</button>
+    </div>
+
+    <!-- Task 34: Page visibility -->
+    <div class="task">
+        <h3>34. Page Visibility</h3>
+        <p id="visibilityMsg"></p>
+    </div>
+
+    <!-- Task 35: Enable submit -->
+    <div class="task">
+        <h3>35. Enable Submit</h3>
+        <form>
+            <input type="text" id="req1" required placeholder="Required">
+            <input type="text" id="req2" required placeholder="Required">
+            <button type="submit" id="submitBtn" disabled>Submit</button>
+        </form>
+    </div>
+
+    <!-- Task 36: Replace text -->
+    <div class="task">
+        <h3>36. Replace Text</h3>
+        <p class="replace">Original text</p>
+        <button onclick="replaceText()">Replace</button>
+    </div>
+
+    <!-- Task 37: Total characters -->
+    <div class="task">
+        <h3>37. Total Characters</h3>
+        <textarea class="charCount">Text 1</textarea>
+        <textarea class="charCount">Text 2</textarea>
+        <button onclick="totalChars()">Count</button>
+        <p id="totalCharCount"></p>
+    </div>
+
+    <!-- Task 38: Freeze scroll -->
+    <div class="task">
+        <h3>38. Freeze Scroll</h3>
+        <button onclick="freezeScroll()">Freeze</button>
+        <button onclick="unfreezeScroll()">Unfreeze</button>
+    </div>
+
+    <!-- Task 39: Close warning -->
+    <div class="task">
+        <h3>39. Close Warning</h3>
+        <p id="closeMsg"></p>
+    </div>
+
+    <!-- Task 40: Three section layout -->
+    <div class="task">
+        <h3>40. Three Sections</h3>
+        <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:#eee;padding:10px;">Section 1</div>
+            <div style="flex:1;background:#ddd;padding:10px;">Section 2</div>
+            <div style="flex:1;background:#ccc;padding:10px;">Section 3</div>
+        </div>
+    </div>
+
+    <!-- Task 41: Toggle read-only -->
+    <div class="task">
+        <h3>41. Toggle Read-only</h3>
+        <input type="text" id="readonlyInput" value="Edit me">
+        <button onclick="toggleReadOnly()">Toggle</button>
+    </div>
+
+    <!-- Task 42: CamelCase -->
+    <div class="task">
+        <h3>42. CamelCase</h3>
+        <input type="text" id="camelInput">
+        <button onclick="toCamelCase()">Convert</button>
+        <p id="camelResult"></p>
+    </div>
+
+    <!-- Task 43: Highlight hover -->
+    <div class="task">
+        <h3>43. Highlight on Hover</h3>
+        <div id="hoverDiv" style="padding:10px;background:#f0f0f0;">Hover over me</div>
+        <button onclick="enableHover()">Enable</button>
+    </div>
+
+    <!-- Task 44: Offline status -->
+    <div class="task">
+        <h3>44. Offline Status</h3>
+        <p id="offlineMsg"></p>
+    </div>
+
+    <!-- Task 45: Select all text -->
+    <div class="task">
+        <h3>45. Select All Text</h3>
+        <input type="text" id="selectInput" value="Select this text">
+        <button onclick="selectAll()">Select All</button>
+    </div>
+
+    <!-- Task 46: Count disabled -->
+    <div class="task">
+        <h3>46. Count Disabled</h3>
+        <input type="text" disabled placeholder="Disabled">
+        <input type="text" placeholder="Enabled">
+        <button onclick="countDisabled()">Count</button>
+        <p id="disabledCount"></p>
+    </div>
+
+    <!-- Task 47: Toggle tables -->
+    <div class="task">
+        <h3>47. Toggle Tables</h3>
+        <table border="1">
+            <tr><td>Table 1</td></tr>
+        </table>
+        <button onclick="toggleTables()">Toggle</button>
+    </div>
+
+    <!-- Task 48: Sidebar layout -->
+    <div class="task">
+        <h3>48. Sidebar Layout</h3>
+        <div style="display:grid;grid-template-columns:200px 1fr;gap:10px;">
+            <div style="background:#333;color:white;padding:10px;">Sidebar</div>
+            <div style="background:#f0f0f0;padding:10px;">Content</div>
+        </div>
+    </div>
+
+    <!-- Task 49: Confirm delete -->
+    <div class="task">
+        <h3>49. Confirm Delete</h3>
+        <div id="deleteContent">Delete this content</div>
+        <button onclick="confirmDelete()">Delete</button>
+    </div>
+
+    <!-- Task 50: Change language -->
+    <div class="task">
+        <h3>50. Change Language</h3>
+        <button onclick="changeLang('en')">English</button>
+        <button onclick="changeLang('es')">Spanish</button>
+    </div>
+
+    <script>
+        // Task 1: Random quote
+        const quotes = ["Hello World", "Keep it simple", "Code is art"];
+        document.getElementById('quote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        
+        // Task 2: Change clicked element color
+        document.querySelectorAll('.clickColor').forEach(el => {
+            el.onclick = function() { this.style.color = 'red'; };
+        });
+        
+        // Task 3: Input click count
+        let clicks = 0;
+        document.getElementById('clickInput').onclick = function() {
+            clicks++;
+            document.getElementById('clickCounter').textContent = clicks;
+        };
+        
+        // Task 4: Current hour
+        document.getElementById('hour').textContent = 'Hour: ' + new Date().getHours();
+        
+        // Task 5: Toggle underline
+        function toggleUnderline() {
+            const text = document.getElementById('underlineText');
+            text.style.textDecoration = text.style.textDecoration === 'underline' ? 'none' : 'underline';
+        }
+        
+        // Task 6: Last section background
+        function changeLastSection() {
+            document.getElementById('lastSection').style.background = 'yellow';
+        }
+        
+        // Task 7: Count paragraphs
+        function countParagraphs() {
+            const count = document.querySelectorAll('p').length;
+            document.getElementById('paraCount').textContent = 'Paragraphs: ' + count;
+        }
+        
+        // Task 8: Real-time input length
+        document.getElementById('liveInput').oninput = function() {
+            document.getElementById('inputLength').textContent = this.value.length;
+        };
+        
+        // Task 9: Hide last list item
+        function hideLastItem() {
+            const list = document.getElementById('myList');
+            if (list.lastChild) list.removeChild(list.lastChild);
+        }
+        
+        // Task 10: Window width
+        function updateWidth() {
+            document.getElementById('widthDisplay').textContent = 'Width: ' + window.innerWidth + 'px';
+        }
+        updateWidth();
+        window.onresize = updateWidth;
+        
+        // Task 11: Change line height
+        function changeLineHeight() {
+            document.getElementById('lineHeightText').style.lineHeight = '2';
+        }
+        
+        // Task 12: Number key message
+        document.getElementById('numberInput').onkeypress = function(e) {
+            if (e.key >= '0' && e.key <= '9') {
+                document.getElementById('numberMessage').textContent = 'Number: ' + e.key;
+            }
+        };
+        
+        // Task 13: Change links style
+        function changeLinks() {
+            document.querySelectorAll('a').forEach(link => {
+                link.style.color = 'blue';
+                link.style.fontWeight = 'bold';
+            });
+        }
+        
+        // Task 14: Count radio buttons
+        function countRadios() {
+            const count = document.querySelectorAll('input[type="radio"]').length;
+            document.getElementById('radioCount').textContent = 'Radios: ' + count;
+        }
+        
+        // Task 15: Toggle footer
+        function toggleFooter() {
+            const footer = document.getElementById('footer');
+            footer.style.display = footer.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Task 16: Disable form
+        function disableForm(e) {
+            e.preventDefault();
+            alert('Form disabled');
+            return false;
+        }
+        
+        // Task 17: Random border color
+        function randomBorder() {
+            const colors = ['red', 'blue', 'green', 'purple'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('colorDiv').style.borderColor = randomColor;
+        }
+        
+        // Task 18: Protocol
+        document.getElementById('protocol').textContent = 'Protocol: ' + location.protocol;
+        
+        // Task 19: Clear textareas
+        function clearTextareas() {
+            document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+        }
+        
+        // Task 20: Text transform
+        function uppercaseText() {
+            document.getElementById('transformText').style.textTransform = 'uppercase';
+        }
+        function lowercaseText() {
+            document.getElementById('transformText').style.textTransform = 'lowercase';
+        }
+        
+        // Task 21: Change header background
+        function changeHeader() {
+            document.getElementById('header').style.background = 'lightblue';
+        }
+        
+        // Task 22: Count list items
+        function countListItems() {
+            const count = document.querySelectorAll('li').length;
+            document.getElementById('listCount').textContent = 'List items: ' + count;
+        }
+        
+        // Task 23: Caps Lock
+        document.getElementById('capsInput').onkeyup = function(e) {
+            const capsOn = e.getModifierState && e.getModifierState('CapsLock');
+            document.getElementById('capsMessage').textContent = capsOn ? 'Caps ON' : 'Caps off';
+        };
+        
+        // Task 24: Hide buttons
+        function hideButtons() {
+            document.querySelectorAll('button').forEach(btn => btn.style.display = 'none');
+        }
+        
+        // Task 25: Double click
+        document.ondblclick = function() {
+            document.getElementById('doubleClickMsg').textContent = 'Double clicked!';
+        };
+        
+        // Task 26: Lowercase only
+        document.getElementById('lowercaseInput').oninput = function() {
+            this.value = this.value.toLowerCase();
+        };
+        
+        // Task 27: Save to localStorage
+        function saveToStorage() {
+            const text = document.getElementById('saveText').value;
+            localStorage.setItem('mydata', text);
+            document.getElementById('savedData').textContent = text;
+        }
+        // Load saved data
+        const saved = localStorage.getItem('mydata');
+        if (saved) document.getElementById('savedData').textContent = saved;
+        
+        // Task 28: Count visible
+        function countVisible() {
+            const divs = document.querySelectorAll('div');
+            let visible = 0;
+            divs.forEach(div => {
+                if (div.offsetParent !== null) visible++;
+            });
+            document.getElementById('visibleCount').textContent = 'Visible: ' + visible;
+        }
+        
+        // Task 29: Toggle outline
+        function toggleOutline() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.style.outline = input.style.outline === '2px solid red' ? '' : '2px solid red';
+            });
+        }
+        
+        // Task 30: Visit counter
+        let visits = localStorage.getItem('visits') || 0;
+        visits++;
+        localStorage.setItem('visits', visits);
+        document.getElementById('visitCount').textContent = 'Visits: ' + visits;
+        
+        // Task 31: Remove duplicates
+        function removeDuplicates() {
+            const list = document.getElementById('duplicateList');
+            const items = list.querySelectorAll('li');
+            const seen = new Set();
+            
+            items.forEach(item => {
+                const text = item.textContent;
+                if (seen.has(text)) {
+                    item.remove();
+                } else {
+                    seen.add(text);
+                }
+            });
+        }
+        
+        // Task 32: Leap year
+        function checkLeap() {
+            const year = document.getElementById('year').value;
+            const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+            document.getElementById('leapResult').textContent = isLeap ? 'Leap year' : 'Not leap year';
+        }
+        
+        // Task 33: Switch theme
+        function lightTheme() {
+            document.body.style.background = 'white';
+            document.body.style.color = 'black';
+        }
+        function darkTheme() {
+            document.body.style.background = 'black';
+            document.body.style.color = 'white';
+        }
+        
+        // Task 34: Page visibility
+        document.onvisibilitychange = function() {
+            document.getElementById('visibilityMsg').textContent = document.hidden ? 'Hidden' : 'Visible';
+        };
+        
+        // Task 35: Enable submit
+        document.querySelectorAll('#req1, #req2').forEach(input => {
+            input.oninput = function() {
+                const btn = document.getElementById('submitBtn');
+                const filled = document.getElementById('req1').value && document.getElementById('req2').value;
+                btn.disabled = !filled;
+            };
+        });
+        
+        // Task 36: Replace text
+        function replaceText() {
+            document.querySelectorAll('.replace').forEach(el => {
+                el.textContent = 'Replaced!';
+            });
+        }
+        
+        // Task 37: Total characters
+        function totalChars() {
+            let total = 0;
+            document.querySelectorAll('.charCount').forEach(ta => {
+                total += ta.value.length;
+            });
+            document.getElementById('totalCharCount').textContent = 'Chars: ' + total;
+        }
+        
+        // Task 38: Freeze scroll
+        function freezeScroll() {
+            document.body.style.overflow = 'hidden';
+        }
+        function unfreezeScroll() {
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Task 39: Close warning
+        window.onbeforeunload = function() {
+            document.getElementById('closeMsg').textContent = 'Page closing!';
+        };
+        
+        // Task 41: Toggle read-only
+        function toggleReadOnly() {
+            const input = document.getElementById('readonlyInput');
+            input.readOnly = !input.readOnly;
+        }
+        
+        // Task 42: CamelCase
+        function toCamelCase() {
+            const text = document.getElementById('camelInput').value;
+            const result = text.toLowerCase().replace(/[^a-z]+(.)/g, (m, c) => c.toUpperCase());
+            document.getElementById('camelResult').textContent = result;
+        }
+        
+        // Task 43: Highlight hover
+        function enableHover() {
+            document.getElementById('hoverDiv').onmouseover = function() {
+                this.style.background = 'yellow';
+            };
+            document.getElementById('hoverDiv').onmouseout = function() {
+                this.style.background = '#f0f0f0';
+            };
+        }
+        
+        // Task 44: Offline status
+        window.onoffline = function() {
+            document.getElementById('offlineMsg').textContent = 'Offline!';
+        };
+        window.ononline = function() {
+            document.getElementById('offlineMsg').textContent = 'Online!';
+        };
+        
+        // Task 45: Select all text
+        function selectAll() {
+            document.getElementById('selectInput').select();
+        }
+        
+        // Task 46: Count disabled
+        function countDisabled() {
+            const disabled = document.querySelectorAll('input[disabled]').length;
+            document.getElementById('disabledCount').textContent = 'Disabled: ' + disabled;
+        }
+        
+        // Task 47: Toggle tables
+        function toggleTables() {
+            const tables = document.querySelectorAll('table');
+            tables.forEach(table => {
+                table.style.display = table.style.display === 'none' ? 'table' : 'none';
+            });
+        }
+        
+        // Task 49: Confirm delete
+        function confirmDelete() {
+            if (confirm('Delete content?')) {
+                document.getElementById('deleteContent').textContent = 'Deleted!';
+            }
+        }
+        
+        // Task 50: Change language
+        function changeLang(lang) {
+            document.documentElement.lang = lang;
+            alert('Language changed to ' + lang);
+        }
+    </script>
+</body>
+</html>
